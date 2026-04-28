@@ -1,0 +1,130 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos de material</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-body-tertiary">
+  <main class="py-5 min-vh-100">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 mb-4">
+          <div class="page-intro">
+            <p class="page-kicker mb-2">Préstamos de aula</p>
+            <h1 class="mb-2 titulo-principal">Préstamos de material</h1>
+            <p class="text-muted mb-0">Gestión del material prestado en el aula.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mb-4">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card shadow-sm crud-card crud-card-formulario">
+            <div class="card-header">
+              <h2 class="h5 mb-1">Nuevo préstamo</h2>
+              <p class="card-text text-muted small mb-0">Introduce los datos del alumno y del material solicitado.</p>
+            </div>
+            <div class="card-body p-4">
+              <form id="prestamoForm">
+                <div id="estadoFormulario" class="alert alert-info d-none mb-4" role="alert"></div>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="nombreAlumno" class="form-label">Nombre del alumno</label>
+                    <input type="text" class="form-control" id="nombreAlumno" placeholder="Nombre y apellidos" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="material" class="form-label">Material</label>
+                    <select class="form-select" id="material" required>
+                      <option value="">Selecciona un material</option>
+                      <option value="Cargador">Cargador</option>
+                      <option value="Raton">Ratón</option>
+                      <option value="Portatil">Portátil</option>
+                      <option value="Otros">Otros</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="ciclo" class="form-label">Ciclo superior</label>
+                    <select class="form-select" id="ciclo" required>
+                      <option value="">Selecciona un ciclo</option>
+                      <option value="DAW">DAW</option>
+                      <option value="DAM">DAM</option>
+                      <option value="ASIR">ASIR</option>
+                      <option value="Marketing">Marketing</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <fieldset>
+                      <legend class="form-label mb-2">Turno</legend>
+                      <div class="d-flex flex-wrap gap-2">
+                        <div class="form-check form-check-inline m-0">
+                          <input class="form-check-input" type="radio" name="turno" id="turnoManana" value="Manana" required>
+                          <label class="form-check-label" for="turnoManana">Mañana</label>
+                        </div>
+                        <div class="form-check form-check-inline m-0">
+                          <input class="form-check-input" type="radio" name="turno" id="turnoTarde" value="Tarde">
+                          <label class="form-check-label" for="turnoTarde">Tarde</label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" type="checkbox" id="devuelto">
+                      <label class="form-check-label" for="devuelto">Devuelto</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar préstamo</button>
+                  <button type="button" id="btnCancelar" class="btn btn-outline-dark d-none">Cancelar edición</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card shadow-sm crud-card crud-card-listado">
+            <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+              <div>
+                <h2 class="h5 mb-1">Listado de préstamos</h2>
+                <small class="text-muted">Consulta, edita o elimina préstamos registrados.</small>
+              </div>
+              <span class="badge text-bg-primary" id="totalPrestamos">0 registros</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Alumno</th>
+                    <th scope="col">Ciclo</th>
+                    <th scope="col">Material</th>
+                    <th scope="col">Turno</th>
+                    <th scope="col">Devuelto</th>
+                    <th scope="col" class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaPrestamos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
